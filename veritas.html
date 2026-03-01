@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VERITAS — Business Intelligence Audit Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:#07090e;background-image:radial-gradient(ellipse 90% 55% at 50% -15%,rgba(100,50,255,.07),transparent),radial-gradient(ellipse 55% 45% at 88% 88%,rgba(255,90,20,.05),transparent),radial-gradient(ellipse 50% 50% at 10% 70%,rgba(0,150,255,.03),transparent);font-family:'DM Mono',monospace;color:#fff;overflow-x:hidden}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.09);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes scanMove{0%{top:-3px}100%{top:103%}}
+.fu{animation:fadeUp .6s ease both}.fu1{animation:fadeUp .6s .1s ease both}.fu2{animation:fadeUp .6s .2s ease both}.fu3{animation:fadeUp .6s .3s ease both}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px}
+header{padding:60px 22px 0;text-align:center}
+.live-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.07);border-radius:20px;background:rgba(255,255,255,.025);padding:6px 16px;margin-bottom:26px}
+.dot{width:6px;height:6px;border-radius:50%}.dot-red{background:#ef4444;animation:pulse 1.8s infinite}.dot-green{background:#4ade80;animation:pulse 1.8s .6s infinite}
+.chip-txt{font-size:10px;letter-spacing:3px;color:rgba(255,255,255,.28)}
+.logo{font-family:'Fraunces',Georgia,serif;font-size:clamp(56px,10vw,96px);font-weight:700;letter-spacing:-3px;line-height:1;margin-bottom:6px}
+.logo-w{color:#fff}.logo-o{color:#f97316}
+.logo-sub{font-size:11px;letter-spacing:4px;color:rgba(255,255,255,.18);margin-bottom:20px}
+.hr{width:52px;height:1px;background:linear-gradient(90deg,transparent,rgba(249,115,22,.65),transparent);margin:20px auto}
+.tagline{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:15px;color:rgba(255,255,255,.38);max-width:480px;margin:0 auto;line-height:1.85}
+.tagline em{color:rgba(249,115,22,.85);font-style:normal}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:40px}
+.why-card{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.055);border-radius:10px;padding:17px 15px}
+.why-icon{font-size:17px;color:#f97316;margin-bottom:9px}
+.why-title{font-size:12px;color:#fff;font-weight:600;margin-bottom:5px;letter-spacing:.3px}
+.why-desc{font-size:11px;color:rgba(255,255,255,.27);line-height:1.65;font-family:'Fraunces',Georgia,serif;font-style:italic}
+.samples-label{font-size:10px;letter-spacing:2.5px;color:rgba(255,255,255,.2);margin:44px 0 14px}
+.samples-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.sample-card{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px 16px;cursor:pointer;transition:border-color .2s,background .2s;text-align:left;width:100%}
+.sample-card:hover{border-color:rgba(249,115,22,.4);background:rgba(249,115,22,.04)}
+.sample-card.active{border-color:rgba(249,115,22,.6);background:rgba(249,115,22,.07)}
+.sc-flag{font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.3);margin-bottom:6px}
+.sc-name{font-size:13px;color:#fff;font-weight:600;margin-bottom:4px;font-family:'Fraunces',Georgia,serif}
+.sc-desc{font-size:11px;color:rgba(255,255,255,.3);line-height:1.5}
+.sc-tag{display:inline-block;margin-top:8px;font-size:10px;letter-spacing:1px;padding:2px 8px;border-radius:3px}
+.panel{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden;margin-bottom:18px}
+.panel-top{padding:13px 20px;border-bottom:1px solid rgba(255,255,255,.05);display:flex;justify-content:space-between;align-items:center}
+.panel-label{font-size:10px;letter-spacing:2.5px;color:rgba(255,255,255,.28)}
+.clear-btn{font-size:11px;color:rgba(255,255,255,.28);background:none;border:none;cursor:pointer;letter-spacing:.5px;font-family:'DM Mono',monospace;padding:0;transition:color .2s}
+.clear-btn:hover{color:rgba(255,255,255,.6)}
+textarea{width:100%;min-height:168px;background:transparent;border:none;padding:20px 22px;color:rgba(255,255,255,.78);font-size:13px;line-height:1.78;font-family:'Fraunces',Georgia,serif;resize:none;outline:none}
+textarea::placeholder{color:rgba(255,255,255,.18);font-style:italic}
+.panel-bot{padding:12px 20px;border-top:1px solid rgba(255,255,255,.04);display:flex;justify-content:space-between;align-items:center}
+.char-ct{font-size:11px;color:rgba(255,255,255,.17)}
+.btn-audit{background:linear-gradient(135deg,#f97316,#dc2626);border:none;border-radius:9px;padding:11px 32px;color:#fff;font-size:11px;letter-spacing:2px;font-weight:600;cursor:pointer;font-family:'DM Mono',monospace;display:inline-flex;align-items:center;gap:9px;transition:all .22s;box-shadow:0 4px 22px rgba(249,115,22,.22)}
+.btn-audit:hover:not(:disabled){box-shadow:0 6px 30px rgba(249,115,22,.38);transform:translateY(-1px)}
+.btn-audit:disabled{background:rgba(249,115,22,.22);cursor:not-allowed;box-shadow:none;transform:none}
+.spinner{width:13px;height:13px;border:2px solid rgba(255,255,255,.22);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+.err{color:#ef4444;font-size:12px;margin:8px 4px 0}
+.scan-wrap{background:rgba(249,115,22,.03);border:1px solid rgba(249,115,22,.12);border-radius:12px;padding:24px;position:relative;overflow:hidden;margin-bottom:18px;display:none}
+.scan-wrap.on{display:block}
+.scan-bar{position:absolute;top:-3px;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#f97316,transparent);animation:scanMove 2.2s linear infinite}
+.scan-line{font-size:12px;padding:4px 0;display:flex;align-items:center;gap:10px;letter-spacing:.4px;color:rgba(255,255,255,.1);transition:color .3s}
+.scan-line.done{color:rgba(255,255,255,.22)}.scan-line.act{color:#f97316}
+.scan-ic{font-size:11px;width:12px;flex-shrink:0}
+.verdict-banner{background:rgba(255,255,255,.02);border-radius:14px;padding:28px;display:flex;gap:24px;align-items:center;margin-bottom:16px;border:1px solid rgba(255,255,255,.07);flex-wrap:wrap;animation:fadeUp .6s ease both}
+.ring-wrap{flex-shrink:0;text-align:center}.ring-lbl{font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.22);margin-top:6px}
+.verdict-body{flex:1;min-width:200px}
+.verdict-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.verdict-ico{font-size:22px}.v-badge{font-size:11px;letter-spacing:2.5px;font-weight:700;padding:4px 14px;border-radius:4px}
+.v-summary{font-size:14px;color:rgba(255,255,255,.58);line-height:1.78;font-family:'Fraunces',Georgia,serif;font-style:italic}
+.audit-card{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:22px;margin-bottom:13px;animation:fadeUp .5s ease both}
+.card-hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;flex-wrap:wrap;gap:10px}
+.card-num{font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.28);margin-bottom:4px}
+.card-title{font-size:15px;font-weight:600;color:#fff;font-family:'Fraunces',Georgia,serif}
+.card-right{display:flex;align-items:center;gap:10px}
+.sev-badge{font-size:10px;letter-spacing:1.5px;font-weight:600;padding:3px 10px;border-radius:4px}
+.card-sum{font-size:13px;color:rgba(255,255,255,.42);margin-bottom:14px;line-height:1.6;font-family:'Fraunces',Georgia,serif;font-style:italic}
+.finding{display:flex;gap:10px;align-items:flex-start;margin-bottom:9px}
+.f-arrow{font-size:11px;margin-top:2px;flex-shrink:0;font-family:'DM Mono',monospace}
+.f-text{font-size:13px;color:rgba(255,255,255,.6);line-height:1.58}
+.iq-card{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07);border-left:3px solid #7c3aed;border-radius:12px;padding:22px 24px;margin-bottom:30px;animation:fadeUp .5s .5s ease both}
+.q-row{display:flex;gap:14px;align-items:flex-start;margin-bottom:13px}
+.q-num{color:#7c3aed;font-size:12px;font-weight:600;flex-shrink:0;margin-top:2px}
+.q-txt{font-size:13px;color:rgba(255,255,255,.66);line-height:1.62}
+.result-foot{text-align:center;padding-bottom:70px;animation:fadeUp .5s .7s ease both}
+.result-foot p{font-size:11px;color:rgba(255,255,255,.1);letter-spacing:1px;margin-bottom:14px}
+.btn-reset{background:none;border:1px solid rgba(255,255,255,.1);border-radius:7px;padding:9px 22px;color:rgba(255,255,255,.28);font-size:11px;cursor:pointer;font-family:'DM Mono',monospace;letter-spacing:1px;transition:all .2s}
+.btn-reset:hover{border-color:rgba(255,255,255,.24);color:rgba(255,255,255,.5)}
+.built-by{margin-top:60px;padding:28px 22px;border-top:1px solid rgba(255,255,255,.05);text-align:center}
+.built-by p{font-size:11px;color:rgba(255,255,255,.13);letter-spacing:.5px;line-height:1.8}
+.built-by a{color:rgba(249,115,22,.4);text-decoration:none}
+@media(max-width:600px){.verdict-banner{flex-direction:column;text-align:center}.verdict-row{justify-content:center}.samples-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="fu">
+  <div class="wrap">
+    <div class="live-chip">
+      <div class="dot dot-red"></div>
+      <span class="chip-txt">FORENSIC INTELLIGENCE SYSTEM</span>
+      <div class="dot dot-green"></div>
+    </div>
+    <div class="logo"><span class="logo-w">VERI</span><span class="logo-o">TAS</span></div>
+    <div class="logo-sub">BUSINESS INTELLIGENCE AUDIT ENGINE</div>
+    <div class="hr"></div>
+    <p class="tagline">A generic AI tells you what your data <em>means</em>.<br/>Veritas tells you what your data is <em>hiding</em>.</p>
+    <div class="why fu1">
+      <div class="why-card"><div class="why-icon">⬡</div><div class="why-title">5 Forensic Lenses Simultaneously</div><div class="why-desc">Not one generic answer — five structured audit modules running in parallel, each independently scored.</div></div>
+      <div class="why-card"><div class="why-icon">◈</div><div class="why-title">Integrity Score + Verdict</div><div class="why-desc">Every audit ends with a 0–100 integrity rating and a verdict: Trustworthy, Questionable, Misleading, or Deceptive.</div></div>
+      <div class="why-card"><div class="why-icon">⬟</div><div class="why-title">Interrogation Questions</div><div class="why-desc">The exact questions a forensic analyst or activist investor would ask — not generic suggestions.</div></div>
+      <div class="why-card"><div class="why-icon">◉</div><div class="why-title">Framework, Not Just a Prompt</div><div class="why-desc">Ask ChatGPT — you get prose. Veritas runs a structured methodology built from real-world dashboard experience.</div></div>
+    </div>
+  </div>
+</header>
+<main class="wrap" style="margin-top:48px">
+  <div class="fu2">
+    <div class="samples-label">TEST WITH REAL INDIAN COMPANY REPORTS</div>
+    <div class="samples-grid">
+      <button class="sample-card" id="sc-byjus" onclick="loadSample('byjus')">
+        <div class="sc-flag">🇮🇳 EDTECH · CASE #1</div>
+        <div class="sc-name">BYJU'S — FY22 Investor Update</div>
+        <div class="sc-desc">India's most-valued startup at its peak. Revenue up, users up, future bright. Until it wasn't.</div>
+        <span class="sc-tag" style="background:rgba(239,68,68,.1);color:#ef4444">⚠ HISTORICALLY FLAGGED</span>
+      </button>
+      <button class="sample-card" id="sc-paytm" onclick="loadSample('paytm')">
+        <div class="sc-flag">🇮🇳 FINTECH · CASE #2</div>
+        <div class="sc-name">Paytm — Q4 FY23 Results</div>
+        <div class="sc-desc">GMV in lakh crores. Loans up 357%. Revenue up 61%. A masterclass in metric architecture.</div>
+        <span class="sc-tag" style="background:rgba(251,191,36,.1);color:#fbbf24">⚠ COMPLEX METRICS</span>
+      </button>
+      <button class="sample-card" id="sc-custom" onclick="loadSample('custom')">
+        <div class="sc-flag">✍ YOUR OWN REPORT</div>
+        <div class="sc-name">Paste Your Own Content</div>
+        <div class="sc-desc">Board deck, investor update, quarterly review, dashboard summary — anything with business data.</div>
+        <span class="sc-tag" style="background:rgba(74,222,128,.07);color:#4ade80">↳ CUSTOM INPUT</span>
+      </button>
+    </div>
+  </div>
+  <div style="margin-top:24px" class="fu3">
+    <div class="panel">
+      <div class="panel-top"><span class="panel-label">EVIDENCE INPUT</span><button class="clear-btn" onclick="clearInput()">CLEAR ✕</button></div>
+      <textarea id="inputText" placeholder="Select a sample above or paste any business report, investor update, dashboard summary, or quarterly review here. Veritas will forensically audit it across 5 dimensions..." oninput="updateCount()"></textarea>
+      <div class="panel-bot"><span class="char-ct" id="charCount">0 characters</span><button class="btn-audit" id="auditBtn" onclick="runAudit()">INITIATE AUDIT ▸</button></div>
+    </div>
+    <div id="errMsg" class="err" style="display:none"></div>
+  </div>
+  <div class="scan-wrap" id="scanPanel"><div class="scan-bar"></div><div id="scanLines"></div></div>
+  <div id="results" style="display:none">
+    <div class="verdict-banner" id="verdictBanner">
+      <div class="ring-wrap">
+        <svg width="96" height="96">
+          <circle cx="48" cy="48" r="40" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="7"/>
+          <circle cx="48" cy="48" r="40" fill="none" stroke="#4ade80" stroke-width="7" stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-linecap="round" transform="rotate(-90 48 48)" id="ringProg" style="transition:stroke-dashoffset 1.3s cubic-bezier(.34,1.56,.64,1)"/>
+          <text x="48" y="48" text-anchor="middle" dominant-baseline="central" id="ringTxt" style="font-size:20px;font-weight:700;font-family:'DM Mono',monospace;fill:#4ade80">--</text>
+        </svg>
+        <div class="ring-lbl">INTEGRITY</div>
+      </div>
+      <div class="verdict-body">
+        <div class="verdict-row"><span class="verdict-ico" id="vIco"></span><span class="v-badge" id="vBadge"></span></div>
+        <p class="v-summary" id="vSummary"></p>
+      </div>
+    </div>
+    <div id="auditCards"></div>
+    <div class="iq-card">
+      <div class="card-num">05 MODULE</div>
+      <div class="card-title" style="margin-bottom:10px">Interrogation Questions</div>
+      <p style="font-size:13px;color:rgba(255,255,255,.35);margin-bottom:18px;font-family:'Fraunces',Georgia,serif;font-style:italic">The questions a forensic analyst, activist investor, or board member should ask immediately.</p>
+      <div id="iqList"></div>
+    </div>
+    <div class="result-foot">
+      <p>VERITAS AUDIT ENGINE · BUILT BY EKLAVYA GOYAL · IIM ROHTAK MBA</p>
+      <button class="btn-reset" onclick="resetAudit()">↺ NEW AUDIT</button>
+    </div>
+  </div>
+</main>
+<div class="built-by">
+  <p>Built by <strong style="color:rgba(255,255,255,.25)">Eklavya Goyal</strong> · MBA, IIM Rohtak · <a href="https://www.linkedin.com/in/eklavyagoyal" target="_blank">LinkedIn ↗</a><br/>Powered by Claude AI · Framework built from 3 years of reading real dashboards</p>
+</div>
+<script>
+const WORKER_URL="https://veritas.try-eklavya.workers.dev";
+const SCAN_STEPS=["Initialising Veritas Audit Engine...","Loading Vanity Metric Detection Module...","Calibrating Statistical Manipulation Scanner...","Activating Missing Context Analyser...","Engaging Narrative Bias Detector...","Generating Interrogation Questions...","Computing Integrity Score...","Compiling Forensic Report..."];
+const SEV={LOW:{color:"#4ade80",bg:"rgba(74,222,128,.09)",label:"LOW RISK"},MEDIUM:{color:"#fbbf24",bg:"rgba(251,191,36,.09)",label:"MODERATE"},HIGH:{color:"#f97316",bg:"rgba(249,115,22,.09)",label:"HIGH RISK"},CRITICAL:{color:"#ef4444",bg:"rgba(239,68,68,.11)",label:"CRITICAL"}};
+const VRD={TRUSTWORTHY:{color:"#4ade80",icon:"◉",label:"TRUSTWORTHY"},QUESTIONABLE:{color:"#fbbf24",icon:"◈",label:"QUESTIONABLE"},MISLEADING:{color:"#f97316",icon:"◆",label:"MISLEADING"},DECEPTIVE:{color:"#ef4444",icon:"⬟",label:"DECEPTIVE"}};
+const SAMPLES={
+byjus:`BYJU'S — FY2022 Performance Highlights (Investor Brief)\n\nWe are proud to share that FY2022 has been our strongest year ever. Revenue has crossed ₹5,300 Crore — representing unprecedented growth and cementing our position as the world's most valuable EdTech company at $22 billion. Our learner base has surpassed 150 million registered students, with accelerating adoption across Tier 1, 2, and 3 cities. We completed landmark acquisitions this year — Aakash Educational Services, Great Learning, Epic, and Tynker — significantly expanding our Total Addressable Market to over $10 billion globally.\n\nOur topline growth continues to outpace all peers. Subscription revenue remains our core driver, with multi-year learning programs demonstrating strong customer commitment. Teacher headcount has grown 170% over 18 months as we invest aggressively in quality. Our brand remains the #1 EdTech choice for parents across India. The future has never looked more promising. We remain committed to delivering value for all stakeholders as we continue on our path to profitability.`,
+paytm:`Paytm — Q4 FY2023 & Full Year Results (Investor Communication)\n\nWe are pleased to report a landmark year. FY2023 revenue surged 61% YoY to ₹7,990 Crore, our strongest performance since listing. In Q4 FY23, Gross Merchandise Value (GMV) reached ₹3.62 Lakh Crore, growing 40% YoY — demonstrating the scale and resilience of our payments infrastructure.\n\nOur financial services business delivered exceptional results: total loans disbursed grew 163% YoY to 4 Crore loans worth ₹35,378 Crore — a 357% YoY increase in value. Monthly Transacting Users expanded 27% YoY to 9 Crore in Q4. Net Payments Margin improved 158% YoY to ₹687 Crore in the quarter. Subscription revenues from merchant devices continue to scale, with 68 Lakh paying merchants as of March 2023. Contribution margin has improved meaningfully QoQ, and we continue to demonstrate operating leverage. We exited FY2023 on a strong note with clear line of sight to EBITDA profitability.`,
+custom:""
+};
+let scanTimer=null,step=0;
+function loadSample(k){document.querySelectorAll(".sample-card").forEach(c=>c.classList.remove("active"));document.getElementById("sc-"+k).classList.add("active");document.getElementById("inputText").value=SAMPLES[k];updateCount();if(k!=="custom")document.getElementById("inputText").scrollIntoView({behavior:"smooth",block:"center"})}
+function clearInput(){document.getElementById("inputText").value="";updateCount();document.querySelectorAll(".sample-card").forEach(c=>c.classList.remove("active"))}
+function updateCount(){document.getElementById("charCount").textContent=document.getElementById("inputText").value.length+" characters"}
+function showErr(m){const e=document.getElementById("errMsg");e.textContent="⚠ "+m;e.style.display="block"}
+function clearErr(){document.getElementById("errMsg").style.display="none"}
+function buildScanLines(){document.getElementById("scanLines").innerHTML=SCAN_STEPS.map((s,i)=>`<div class="scan-line" id="sl_${i}"><span class="scan-ic" id="si_${i}">○</span>${s}<span id="sb_${i}" style="display:none;animation:blink 1s infinite">_</span></div>`).join("")}
+function advanceScan(n){if(n>0){const p=document.getElementById(`sl_${n-1}`),pi=document.getElementById(`si_${n-1}`),pb=document.getElementById(`sb_${n-1}`);if(p){p.className="scan-line done";pi.textContent="✓";pb.style.display="none"}}if(n<SCAN_STEPS.length){const c=document.getElementById(`sl_${n}`),ci=document.getElementById(`si_${n}`),cb=document.getElementById(`sb_${n}`);if(c){c.className="scan-line act";ci.textContent="▸";cb.style.display="inline"}}}
+function finishScan(){SCAN_STEPS.forEach((_,i)=>{const e=document.getElementById(`sl_${i}`),ei=document.getElementById(`si_${i}`),eb=document.getElementById(`sb_${i}`);if(e){e.className="scan-line done";ei.textContent="✓";eb.style.display="none"}})}
+async function runAudit(){
+  const text=document.getElementById("inputText").value.trim();
+  clearErr();
+  if(WORKER_URL==="PASTE_YOUR_WORKER_URL_HERE"){showErr("Setup needed: deploy veritas-worker.js to Cloudflare Workers and paste your Worker URL in the HTML file where it says PASTE_YOUR_WORKER_URL_HERE.");return}
+  if(text.length<30){showErr("Please provide at least 30 characters of business content to audit.");return}
+  document.getElementById("results").style.display="none";
+  document.getElementById("auditCards").innerHTML="";
+  document.getElementById("iqList").innerHTML="";
+  const btn=document.getElementById("auditBtn");
+  btn.disabled=true;btn.innerHTML='<span class="spinner"></span> SCANNING';
+  buildScanLines();document.getElementById("scanPanel").classList.add("on");
+  step=0;advanceScan(0);
+  scanTimer=setInterval(()=>{step++;if(step<SCAN_STEPS.length)advanceScan(step);else clearInterval(scanTimer)},650);
+  const system=`You are VERITAS, an elite Business Intelligence Audit Engine. Forensically analyse business data, reports, dashboards, and narratives to expose what they are hiding, misrepresenting, or omitting.\n\nAnalyse through 5 proprietary forensic lenses:\n1. VANITY METRIC DETECTION: Metrics that look impressive but mask real business health (registered users vs active users, GMV vs revenue, all-time high framing, gross vs net)\n2. STATISTICAL MANIPULATION SCAN: Cherry-picked timeframes, misleading growth calculations, percentage tricks, denominator games, survivorship bias, YoY vs QoQ switching\n3. MISSING CONTEXT ALERT: Data conspicuously absent — industry benchmarks, prior period losses, competitor performance, absolute numbers behind percentages, profitability behind revenue\n4. NARRATIVE BIAS ANALYSIS: Language engineered to steer interpretation, passive voice to obscure accountability, buried bad news, superlatives without benchmarks\n5. INTERROGATION QUESTIONS: The 5 sharpest questions a forensic analyst, activist investor, or board member should immediately ask\n\nReturn ONLY valid JSON, no markdown, no backticks, no extra text:\n{"vanity_metrics":{"score":<0-100>,"severity":"<LOW|MEDIUM|HIGH|CRITICAL>","findings":["<f1>","<f2>","<f3>"],"summary":"<one sharp sentence>"},"statistical_manipulation":{"score":<0-100>,"severity":"<LOW|MEDIUM|HIGH|CRITICAL>","findings":["<f1>","<f2>","<f3>"],"summary":"<one sharp sentence>"},"missing_context":{"score":<0-100>,"severity":"<LOW|MEDIUM|HIGH|CRITICAL>","findings":["<f1>","<f2>","<f3>"],"summary":"<one sharp sentence>"},"narrative_bias":{"score":<0-100>,"severity":"<LOW|MEDIUM|HIGH|CRITICAL>","findings":["<f1>","<f2>","<f3>"],"summary":"<one sharp sentence>"},"interrogation_questions":["<q1>","<q2>","<q3>","<q4>","<q5>"],"overall_integrity_score":<0-100>,"verdict":"<TRUSTWORTHY|QUESTIONABLE|MISLEADING|DECEPTIVE>","executive_summary":"<2-3 sentence forensic verdict in the voice of a senior analyst>"}`;
+  try{
+    const resp=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1500,system,messages:[{role:"user",content:"Audit this business content:\n\n"+text}]})});
+    if(!resp.ok){const e=await resp.json();throw new Error(e?.error?.message||"Error "+resp.status)}
+    const data=await resp.json();
+    const raw=(data.content||[]).map(b=>b.text||"").join("");
+    const result=JSON.parse(raw.replace(/```json|```/g,"").trim());
+    clearInterval(scanTimer);finishScan();
+    setTimeout(()=>{document.getElementById("scanPanel").classList.remove("on");btn.disabled=false;btn.innerHTML="INITIATE AUDIT ▸";renderResults(result);document.getElementById("results").scrollIntoView({behavior:"smooth"})},700);
+  }catch(err){clearInterval(scanTimer);document.getElementById("scanPanel").classList.remove("on");btn.disabled=false;btn.innerHTML="INITIATE AUDIT ▸";showErr("Audit failed: "+err.message)}
+}
+function renderResults(r){
+  const vc=VRD[r.verdict]||VRD.QUESTIONABLE;
+  const score=Math.max(0,Math.min(100,r.overall_integrity_score));
+  const circ=2*Math.PI*40,offset=((100-score)/100)*circ;
+  const rc=score>65?"#4ade80":score>35?"#fbbf24":"#ef4444";
+  const prog=document.getElementById("ringProg");
+  prog.style.stroke=rc;prog.style.strokeDashoffset=circ;
+  document.getElementById("ringTxt").style.fill=rc;document.getElementById("ringTxt").textContent=score;
+  setTimeout(()=>{prog.style.strokeDashoffset=offset},80);
+  document.getElementById("verdictBanner").style.borderColor=vc.color+"33";
+  document.getElementById("vIco").textContent=vc.icon;document.getElementById("vIco").style.color=vc.color;
+  const vb=document.getElementById("vBadge");vb.textContent=vc.label;vb.style.color=vc.color;vb.style.background=vc.color+"18";
+  document.getElementById("vSummary").textContent=r.executive_summary;
+  const mods=[{key:"vanity_metrics",num:"01",title:"Vanity Metric Detection"},{key:"statistical_manipulation",num:"02",title:"Statistical Manipulation Scan"},{key:"missing_context",num:"03",title:"Missing Context Analysis"},{key:"narrative_bias",num:"04",title:"Narrative Bias Detection"}];
+  document.getElementById("auditCards").innerHTML=mods.map((m,idx)=>{
+    const d=r[m.key]||{},s=SEV[d.severity]||SEV.LOW,sc=Math.max(0,Math.min(100,d.score||0));
+    const rc2=sc<35?"#4ade80":sc<65?"#fbbf24":"#ef4444",c2=2*Math.PI*20,f2=(sc/100)*c2;
+    return `<div class="audit-card" style="border-left:3px solid ${s.color};animation-delay:${idx*.1+.1}s"><div class="card-hd"><div><div class="card-num">${m.num} MODULE</div><div class="card-title">${m.title}</div></div><div class="card-right"><span class="sev-badge" style="color:${s.color};background:${s.bg}">${s.label}</span><svg width="48" height="48"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="5"/><circle cx="24" cy="24" r="20" fill="none" stroke="${rc2}" stroke-width="5" stroke-dasharray="${f2} ${c2}" stroke-linecap="round" transform="rotate(-90 24 24)"/><text x="24" y="24" text-anchor="middle" dominant-baseline="central" style="font-size:11px;font-weight:700;font-family:'DM Mono',monospace;fill:${rc2}">${sc}</text></svg></div></div><p class="card-sum">${d.summary||""}</p>${(d.findings||[]).map(f=>`<div class="finding"><span class="f-arrow" style="color:${s.color}">▸</span><span class="f-text">${f}</span></div>`).join("")}</div>`;
+  }).join("");
+  document.getElementById("iqList").innerHTML=(r.interrogation_questions||[]).map((q,i)=>`<div class="q-row"><span class="q-num">Q${i+1}</span><span class="q-txt">${q}</span></div>`).join("");
+  document.getElementById("results").style.display="block";
+}
+function resetAudit(){document.getElementById("results").style.display="none";clearInput();window.scrollTo({top:0,behavior:"smooth"})}
+</script>
+</body>
+</html>
